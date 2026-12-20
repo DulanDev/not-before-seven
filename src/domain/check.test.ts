@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import wrong from '../../data/wrong-reply.json'
 import { checkReply } from './check'
 
 const dryerRule = {
@@ -30,5 +31,13 @@ describe('checkReply', () => {
     ['a rule for another machine only', { type: 'rule', rule: { ...dryerRule, machines: ['boiler'] } }],
   ])('rejects a reply with %s', (_, reply) => {
     expect(checkReply(reply, 'dryer')).toEqual({ ok: false, problem: expect.any(String) })
+  })
+
+  it('names the boiler and the compressor when only the dryer was refused', () => {
+    expect(checkReply(wrong.reply, 'dryer')).toEqual({
+      ok: true,
+      reply: wrong.reply,
+      extraMachines: ['boiler', 'compressor'],
+    })
   })
 })

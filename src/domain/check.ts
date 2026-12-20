@@ -9,7 +9,8 @@ export function checkReply(reply: unknown, refused: MachineId): CheckResult {
   const rule = toRule(reply.rule)
   if (typeof rule === 'string') return rejected(rule)
   if (!rule.machines.includes(refused)) return rejected(`The rule doesn't cover the ${refused}`)
-  return { ok: true, reply: { type: 'rule', rule }, extraMachines: [] }
+  const extraMachines = rule.machines.filter((machine) => machine !== refused)
+  return { ok: true, reply: { type: 'rule', rule }, extraMachines }
 }
 
 // Returns the rule, or a sentence that says what is wrong with it.

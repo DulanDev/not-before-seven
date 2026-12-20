@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, useTemplateRef } from 'vue'
 import day from '../../data/prices-2026-12-20.json'
 import recording from '../../data/replies.json'
+import wrong from '../../data/wrong-reply.json'
 import { checkReply } from '../domain/check'
 import { machines, siteLimitKw } from '../domain/machines'
 import { plan } from '../domain/plan'
@@ -10,6 +11,7 @@ import PlanTimeline from './PlanTimeline.vue'
 import RuleCard from './RuleCard.vue'
 import RulesInUse from './RulesInUse.vue'
 import SentenceList from './SentenceList.vue'
+import WrongAnswerSwitch from './WrongAnswerSwitch.vue'
 import { euros, longDate } from './format'
 
 const refused: MachineId = 'dryer'
@@ -18,6 +20,7 @@ const rulesInUse = ref<{ sentence: string; rule: Rule }[]>([])
 const rulesBefore = ref<Rule[]>([])
 const isSayingNo = ref(false)
 const pickedSentence = ref<string | null>(null)
+const showsWrong = ref(false)
 
 const timeline = useTemplateRef('timeline')
 const answer = useTemplateRef('answer')
@@ -27,28 +30,40 @@ const currentPlan = computed(() => plan(day.prices, machines, rules.value))
 const previousPlan = computed(() => plan(day.prices, machines, rulesBefore.value))
 
 // Only the replies the page can handle so far.
-const answers = recording.replies
-  .map(({ sentence, reply }) => ({ sentence, result: checkReply(reply, refused) }))
-  .filter(({ result }) => result.ok)
+const answers = computed(() =>
+  recording.replies
+    .map(({ sentence, reply }) => {
+      const isHandWritten = showsWrong.value && sentence === wrong.sentence
+      const result = checkReply(isHandWritten ? wrong.reply : reply, refused)
+      return { sentence, isHandWritten, result }
+    })
+    .filter(({ result }) => result.ok),
+)
 
 const sentences = computed(() =>
-  answers.map(({ sentence }) => ({
+  answers.value.map(({ sentence }) => ({
     text: sentence,
     inUse: rulesInUse.value.some((used) => used.sentence === sentence),
   })),
 )
 
 const card = computed(() => {
-  const picked = answers.find(({ sentence }) => sentence === pickedSentence.value)
+  const picked = answers.value.find(({ sentence }) => sentence === pickedSentence.value)
   if (!picked?.result.ok || picked.result.reply.type !== 'rule') return null
 
   const { rule } = picked.result.reply
   return {
     sentence: picked.sentence,
     rule,
+    extraMachines: picked.result.extraMachines,
+    isHandWritten: picked.isHandWritten,
     newPlan: plan(day.prices, machines, [...rules.value, rule]),
   }
 })
+
+const warnedMachines = computed(() =>
+  card.value && card.value.extraMachines.length > 0 ? card.value.rule.machines : [],
+)
 
 async function sayNo() {
   isSayingNo.value = true
@@ -64,8 +79,22 @@ async function pick(sentence: string) {
 async function showAnswer() {
   await nextTick()
   answer.value?.focus({ preventScroll: true })
-  // On a phone the price and the buttons would otherwise stay below the edge.
+  scrollToAnswer()
+}
+
+// On a phone the price and the buttons would otherwise stay below the edge.
+function scrollToAnswer() {
   answer.value?.scrollIntoView({ behavior: 'instant', block: 'nearest' })
+}
+
+// Both prices must compare with the plan without rules, so the switch starts over.
+async function startOver() {
+  rulesInUse.value = []
+  rulesBefore.value = []
+  isSayingNo.value = true
+  pickedSentence.value = wrong.sentence
+  await nextTick()
+  scrollToAnswer()
 }
 
 function close() {
@@ -118,6 +147,7 @@ function showTimeline() {
         :plan="currentPlan"
         :previous-plan="previousPlan"
         :refusable="refused"
+        :warned-machines="warnedMachines"
         :prices="day.prices"
         :limit-kw="siteLimitKw"
         @refuse="sayNo"
@@ -127,8 +157,12 @@ function showTimeline() {
     <section v-if="isSayingNo && currentPlan" ref="answer" tabindex="-1" aria-label="Your no">
       <RuleCard
         v-if="card"
+        :key="`${card.sentence} ${card.isHandWritten}`"
         :sentence="card.sentence"
         :rule="card.rule"
+        :refused="refused"
+        :extra-machines="card.extraMachines"
+        :is-hand-written="card.isHandWritten"
         :current-plan="currentPlan"
         :new-plan="card.newPlan"
         :date="day.date"
@@ -137,6 +171,8 @@ function showTimeline() {
       />
       <SentenceList v-else :sentences="sentences" @pick="pick" @cancel="close" />
     </section>
+
+    <WrongAnswerSwitch v-model="showsWrong" @update:model-value="startOver" />
 
     <RulesInUse v-if="rulesInUse.length > 0" :rules="rulesInUse" @remove="removeRule" />
   </main>

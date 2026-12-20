@@ -1,12 +1,15 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { machines } from '../domain/machines'
-import type { Plan, Rule } from '../domain/types'
-import { capitalise, extraEuros, longDate, ruleInWords, weekday } from './format'
+import type { MachineId, Plan, Rule } from '../domain/types'
+import { capitalise, extraEuros, longDate, ruleInWords, theMachines, weekday } from './format'
 
 interface Props {
   sentence: string
   rule: Rule
+  refused: MachineId
+  extraMachines: MachineId[]
+  isHandWritten: boolean
   currentPlan: Plan
   newPlan: Plan | null
   date: string
@@ -14,6 +17,11 @@ interface Props {
 
 const props = defineProps<Props>()
 const emit = defineEmits<{ use: []; cancel: [] }>()
+
+const acceptsExtra = ref(false)
+
+const coversExtra = computed(() => props.extraMachines.length > 0)
+const canUse = computed(() => props.newPlan !== null && (!coversExtra.value || acceptsExtra.value))
 
 const moves = computed(() =>
   machines
@@ -27,14 +35,15 @@ const moves = computed(() =>
 </script>
 
 <template>
-  <article class="card">
+  <article class="card" :class="{ warned: coversExtra }">
+    <p v-if="isHandWritten" class="sentence">A wrong AI answer, written by hand</p>
     <p class="sentence">“{{ sentence }}”</p>
     <h2>{{ ruleInWords(rule) }}</h2>
     <p>Until {{ longDate(rule.until) }}</p>
 
     <template v-if="newPlan">
       <p>
-        <strong>{{ extraEuros(newPlan.cost - currentPlan.cost) }}</strong>
+        <strong class="price">{{ extraEuros(newPlan.cost - currentPlan.cost) }}</strong>
         for {{ weekday(date) }} only
       </p>
       <ul>
@@ -45,8 +54,19 @@ const moves = computed(() =>
     </template>
     <p v-else><strong>No plan fits this rule</strong></p>
 
+    <template v-if="coversExtra">
+      <p class="warning">
+        You only said no to the {{ refused }}. This rule also covers
+        {{ theMachines(extraMachines) }}.
+      </p>
+      <label class="tick">
+        <input v-model="acceptsExtra" type="checkbox" />
+        Yes, also {{ theMachines(extraMachines) }}
+      </label>
+    </template>
+
     <div class="buttons">
-      <button class="confirm" type="button" :disabled="!newPlan" @click="emit('use')">
+      <button class="confirm" type="button" :disabled="!canUse" @click="emit('use')">
         Use this rule
       </button>
       <button type="button" @click="emit('cancel')">Cancel</button>
@@ -66,6 +86,18 @@ const moves = computed(() =>
 .sentence {
   color: var(--muted);
   font-size: var(--text-small);
+}
+
+.warned {
+  border-color: var(--wrong);
+}
+
+.warned .price {
+  color: var(--wrong);
+}
+
+.warning {
+  font-weight: 600;
 }
 
 .buttons {

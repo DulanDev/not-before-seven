@@ -8,6 +8,7 @@ interface Props {
   plan: Plan
   previousPlan: Plan | null
   refusable: MachineId
+  warnedMachines: MachineId[]
   prices: number[]
   limitKw: number
 }
@@ -36,6 +37,7 @@ const rows = computed(() =>
       previousLeft: previousStart === start ? null : shareOfDay(hours(previousStart)),
       end: shareOfDay(hours(start) + machine.hours),
       width: shareOfDay(machine.hours),
+      isWarned: props.warnedMachines.includes(machine.id),
     }
   }),
 )
@@ -120,6 +122,7 @@ function hourAnchor(hour: number): string {
           />
           <rect
             class="bar"
+            :class="{ warned: row.isWarned }"
             x="0"
             :y="row.top + barTop"
             :width="row.width"
@@ -219,6 +222,11 @@ function hourAnchor(hour: number): string {
   rx: var(--radius);
   stroke: var(--panel-text);
   stroke-dasharray: 4 4;
+}
+
+.warned {
+  stroke: var(--wrong-light);
+  stroke-width: 4;
 }
 
 @media (prefers-reduced-motion: no-preference) {

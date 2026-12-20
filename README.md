@@ -70,6 +70,7 @@ I planned and built this with Claude Code. In a grilling session, Claude questio
 **The build**
 
 - Claude built the app in four slices. Each one started with a failing test and ended with something new on the page.
+- Two separate agents reviewed the finished code. They found a date check that was too loose, and I had it fixed with a test.
 
 The four biggest decisions and their reasons are in [docs/adr](docs/adr/).
 

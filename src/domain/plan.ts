@@ -7,11 +7,30 @@ type Choice = { machine: Machine; options: Option[] }
 type Found = { starts: Record<MachineId, number>; cost: number; peakKw: number }
 
 export function plan(prices: number[], machines: Machine[], rules: Rule[]): Plan | null {
-  if (rules.length > 0) throw new Error('The planner has no rules yet')
-
+  const noLoad = new Array<number>(prices.length / 2).fill(0)
   const choices = machines.map((machine) => ({ machine, options: everyStart(machine, prices) }))
-  const found = cheapest(choices, new Array<number>(prices.length / 2).fill(0))
+  const withoutRules = cheapest(choices, noLoad)
+  if (!withoutRules || rules.length === 0) return withoutRules && toPlan(withoutRules)
+
+  // Only machines named in a rule may move. The others keep their start from the plan without rules.
+  const choicesWithRules = choices.map(({ machine, options }) => {
+    const ownRules = rules.filter((rule) => rule.machines.includes(machine.id))
+    const keptStart = withoutRules.starts[machine.id]
+    return {
+      machine,
+      options: options.filter(({ start }) =>
+        ownRules.length === 0
+          ? start === keptStart
+          : ownRules.every((rule) => isAllowed(start, rule)),
+      ),
+    }
+  })
+  const found = cheapest(choicesWithRules, noLoad)
   return found && toPlan(found)
+}
+
+function isAllowed(start: number, rule: Rule): boolean {
+  return rule.earliestStart === undefined || start >= toStep(rule.earliestStart)
 }
 
 function everyStart(machine: Machine, prices: number[]): Option[] {
@@ -77,4 +96,9 @@ function toPlan({ starts, cost, peakKw }: Found): Plan {
 function toTime(step: number): string {
   const hour = String(Math.floor(step / 2)).padStart(2, '0')
   return `${hour}:${step % 2 === 0 ? '00' : '30'}`
+}
+
+function toStep(time: string): number {
+  const [hour = 0, minute = 0] = time.split(':').map(Number)
+  return hour * 2 + minute / 30
 }

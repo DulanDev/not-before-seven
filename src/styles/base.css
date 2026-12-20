@@ -60,6 +60,12 @@ button {
   cursor: pointer;
 }
 
+.confirm {
+  border-color: var(--vest);
+  background: var(--vest);
+  font-weight: 600;
+}
+
 button:disabled {
   border-color: var(--line);
   background: var(--page);
@@ -70,4 +76,10 @@ button:disabled {
 :focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
+}
+
+/* Thin lines separate the parts of the page, not boxes. */
+.section {
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--line);
 }

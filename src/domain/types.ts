@@ -11,3 +11,12 @@ export type Rule = {
 }
 
 export type Plan = { starts: Record<MachineId, string>; cost: number; peakKw: number }
+
+export type AiReply =
+  | { type: 'rule'; rule: Rule }
+  | { type: 'question'; text: string }
+  | { type: 'refusal'; text: string }
+
+export type CheckResult =
+  | { ok: true; reply: AiReply; extraMachines: MachineId[] }
+  | { ok: false; problem: string }

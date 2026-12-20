@@ -3,6 +3,14 @@ import expectedPlans from '../../data/expected-plans.json'
 import day from '../../data/prices-2026-12-20.json'
 import { machines, siteLimitKw } from './machines'
 import { plan } from './plan'
+import type { Rule } from './types'
+
+const dryerNotBefore7: Rule = {
+  machines: ['dryer'],
+  earliestStart: '07:00',
+  until: '2026-12-21',
+  reason: 'Tom is alone until 07:00',
+}
 
 describe('plan', () => {
   it('finds the cheapest plan within the site limit when there are no rules', () => {
@@ -10,6 +18,13 @@ describe('plan', () => {
 
     expect(found?.starts).toEqual(expectedPlans.noRules.starts)
     expect(found?.cost).toBeCloseTo(expectedPlans.noRules.cost, 2)
+    expect(found?.peakKw).toBeLessThanOrEqual(siteLimitKw)
+  })
+  it('moves only the dryer when the dryer may not start before 07:00', () => {
+    const found = plan(day.prices, machines, [dryerNotBefore7])
+
+    expect(found?.starts).toEqual(expectedPlans.dryerNotBefore7.starts)
+    expect(found?.cost).toBeCloseTo(expectedPlans.dryerNotBefore7.cost, 2)
     expect(found?.peakKw).toBeLessThanOrEqual(siteLimitKw)
   })
 })

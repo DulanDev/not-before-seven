@@ -45,6 +45,7 @@ These are the tokens, in `src/styles/tokens.css`:
 
   --text-small: 14px;
   --text-body: 16px;
+  --text-title: 28px;   /* 24px on a phone */
   --text-cost: 56px;    /* 40px on a phone */
 
   --space-s: 8px;
@@ -53,7 +54,7 @@ These are the tokens, in `src/styles/tokens.css`:
 }
 ```
 
-- **Type:** `system-ui`. The cost is the largest thing on the page (`--text-cost`), everything else is `--text-body` or `--text-small`. `font-variant-numeric: tabular-nums` for all numbers.
+- **Type:** `system-ui`. The cost is the largest thing on the page (`--text-cost`), the page title is `--text-title`, everything else is `--text-body` or `--text-small`. `font-variant-numeric: tabular-nums` for all numbers.
 - **Layout:** one column, at most 860px wide. No row of number cards. Thin lines separate sections, not boxes.
 - **Timeline:** three rows with the machine's name above its bar, so it also fits a phone. Hour labels every 6 hours. The price is a thin line behind the bars.
 - **The move:** after "Use this rule", every bar that changes slides to its new time in 400ms and leaves a dashed outline where it was. The cost changes at the same moment. This is the only animation, and it is off with `prefers-reduced-motion`.

@@ -1,0 +1,73 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  font-size: var(--text-body);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+main {
+  display: grid;
+  gap: var(--space-l);
+  max-width: 860px;
+  margin: 0 auto;
+  padding: var(--space-l) var(--space-m);
+}
+
+/* Grid items may shrink below their content, so nothing pushes a phone sideways. */
+main > * {
+  min-width: 0;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  min-height: 44px;
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  border-color: var(--line);
+  background: var(--page);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}

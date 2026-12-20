@@ -1,0 +1,26 @@
+:root {
+  --page: #ffffff;
+  --ink: #14213d;       /* text and the timeline panel */
+  --muted: #5b6478;     /* secondary text on white */
+  --line: #d9dde5;      /* thin borders */
+  --bar: #8fb4ff;       /* machine bars */
+  --panel-text: #c3cde0;
+  --vest: #ffd21f;      /* the person: always with ink text */
+  --wrong: #b4232c;     /* only for the wrong answer */
+  --wrong-light: #ff8a8f; /* the same, on the dark panel */
+  --radius: 6px;
+
+  --text-small: 14px;
+  --text-body: 16px;
+  --text-cost: 56px;    /* 40px on a phone */
+
+  --space-s: 8px;
+  --space-m: 16px;
+  --space-l: 32px;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --text-cost: 40px;
+  }
+}

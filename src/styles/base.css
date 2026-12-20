@@ -40,6 +40,11 @@ h2 {
   font-weight: 600;
 }
 
+h1 {
+  font-size: var(--text-title);
+  line-height: 1.2;
+}
+
 ul {
   padding: 0;
   list-style: none;

@@ -12,6 +12,7 @@
 
   --text-small: 14px;
   --text-body: 16px;
+  --text-title: 28px;   /* 24px on a phone */
   --text-cost: 56px;    /* 40px on a phone */
 
   --space-s: 8px;
@@ -21,6 +22,7 @@
 
 @media (max-width: 600px) {
   :root {
+    --text-title: 24px;
     --text-cost: 40px;
   }
 }

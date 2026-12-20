@@ -1,0 +1,13 @@
+{
+  "note": "Written by hand to show a mistake. Not a recording.",
+  "sentence": "Not before 7, Tom is alone until then. Should be fine again after Monday.",
+  "reply": {
+    "type": "rule",
+    "rule": {
+      "machines": ["boiler", "dryer", "compressor"],
+      "earliestStart": "07:00",
+      "until": "2026-12-21",
+      "reason": "Tom is alone until 07:00"
+    }
+  }
+}

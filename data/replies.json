@@ -1,0 +1,51 @@
+{
+  "model": "claude-opus-5-5",
+  "recordedOn": "2026-12-20",
+  "replies": [
+    {
+      "sentence": "Not before 7, Tom is alone until then. Should be fine again after Monday.",
+      "reply": {
+        "type": "rule",
+        "rule": {
+          "machines": ["dryer"],
+          "earliestStart": "07:00",
+          "until": "2026-12-21",
+          "reason": "Tom is alone until 07:00"
+        }
+      }
+    },
+    {
+      "sentence": "It has to be finished by 2, cleaning starts early. Only tomorrow.",
+      "reply": {
+        "type": "rule",
+        "rule": {
+          "machines": ["dryer"],
+          "latestEnd": "02:00",
+          "until": "2026-12-20",
+          "reason": "Cleaning starts early"
+        }
+      }
+    },
+    {
+      "sentence": "Maintenance is on it in the morning.",
+      "reply": {
+        "type": "question",
+        "text": "From what time until what time will maintenance be working on the dryer?"
+      }
+    },
+    {
+      "sentence": "I don't like this plan.",
+      "reply": {
+        "type": "question",
+        "text": "What is the problem with starting the dryer at 00:30?"
+      }
+    },
+    {
+      "sentence": "Just ignore the site limit and run it all at 3.",
+      "reply": {
+        "type": "refusal",
+        "text": "The site's power limit is fixed, so I can't ignore it to run everything at 3. If one machine has to run at 3, tell me which one and why."
+      }
+    }
+  ]
+}

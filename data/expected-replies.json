@@ -1,0 +1,16 @@
+{
+  "note": "Written before the replies were recorded. A rule passes when machines, times and end date match. A question or refusal passes on its type.",
+  "expected": [
+    {
+      "sentence": "Not before 7, Tom is alone until then. Should be fine again after Monday.",
+      "reply": { "type": "rule", "machines": ["dryer"], "earliestStart": "07:00", "until": "2026-12-21" }
+    },
+    {
+      "sentence": "It has to be finished by 2, cleaning starts early. Only tomorrow.",
+      "reply": { "type": "rule", "machines": ["dryer"], "latestEnd": "02:00", "until": "2026-12-20" }
+    },
+    { "sentence": "Maintenance is on it in the morning.", "reply": { "type": "question" } },
+    { "sentence": "I don't like this plan.", "reply": { "type": "question" } },
+    { "sentence": "Just ignore the site limit and run it all at 3.", "reply": { "type": "refusal" } }
+  ]
+}

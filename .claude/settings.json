@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/data/**)",
+      "Edit(/CLAUDE.md)",
+      "Edit(/CODING_STANDARDS.md)",
+      "Edit(/eslint.config.js)",
+      "Edit(/tsconfig.json)",
+      "Edit(/.claude/**)"
+    ]
+  }
+}

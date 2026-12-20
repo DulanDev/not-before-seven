@@ -1,0 +1,8 @@
+{
+  "note": "Calculated before the build by two separate planners. EUR, energy price only.",
+  "noRules": { "cost": 893.94, "starts": { "boiler": "03:30", "dryer": "00:30", "compressor": "01:00" } },
+  "dryerNotBefore7": { "cost": 911.26, "starts": { "boiler": "03:30", "dryer": "07:00", "compressor": "01:00" } },
+  "dryerDoneBy2": { "cost": 895.25, "starts": { "boiler": "03:30", "dryer": "00:00", "compressor": "01:00" } },
+  "allNotBefore7": { "cost": 1000.84, "starts": { "boiler": "07:00", "dryer": "10:00", "compressor": "07:00" } },
+  "dryerDoneBy1": null
+}

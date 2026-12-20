@@ -2,9 +2,9 @@
 
 A shift lead says no to an energy plan. This page turns the sentence into a rule, shows what the rule costs, and changes the plan only after a person confirms it.
 
-**Try it:** TODO link
+**Try it:** [dulandev.github.io/not-before-seven](https://dulandev.github.io/not-before-seven/)
 
-![TODO describe the screenshot](docs/screenshot.png)
+![The plan for Sunday costs €894. Below the timeline, a card shows the rule "The dryer can't start before 07:00" and its price, +€17 for Sunday only.](docs/screenshot.png)
 
 ## What happens on the page
 

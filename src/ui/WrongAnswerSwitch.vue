@@ -11,10 +11,3 @@ const isOn = defineModel<boolean>({ required: true })
     <p class="hint">Only for “Not before 7”. Switching starts over without rules.</p>
   </section>
 </template>
-
-<style scoped>
-.hint {
-  color: var(--muted);
-  font-size: var(--text-small);
-}
-</style>

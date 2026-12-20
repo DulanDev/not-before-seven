@@ -1,4 +1,4 @@
-import type { MachineId, Rule } from '../domain/types'
+import type { AiReply, ExpectedReply, MachineId, Rule } from '../domain/types'
 
 const wholeEuros = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 })
 
@@ -21,6 +21,10 @@ export function longDate(date: string): string {
   return formatDate(date, { weekday: 'long', day: 'numeric', month: 'long' })
 }
 
+export function fullDate(date: string): string {
+  return formatDate(date, { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
 export function weekday(date: string): string {
   return formatDate(date, { weekday: 'long' })
 }
@@ -38,7 +42,25 @@ export function theMachines(ids: MachineId[]): string {
 }
 
 export function ruleInWords(rule: Rule): string {
-  return capitalise(`${theMachines(rule.machines)} can't start before ${rule.earliestStart}.`)
+  const limits = [
+    rule.earliestStart && `can't start before ${rule.earliestStart}`,
+    rule.latestEnd && `must be finished by ${rule.latestEnd}`,
+  ]
+  return capitalise(`${theMachines(rule.machines)} ${limits.filter(Boolean).join(' and ')}.`)
+}
+
+// Short enough to compare an expected reply with a recorded one.
+export function replyInWords(reply: AiReply | ExpectedReply): string {
+  if (reply.type !== 'rule') return capitalise(reply.type)
+
+  const { machines, earliestStart, latestEnd, until } = 'rule' in reply ? reply.rule : reply
+  const parts = [
+    ...machines,
+    earliestStart && `not before ${earliestStart}`,
+    latestEnd && `finished by ${latestEnd}`,
+    `until ${formatDate(until, { day: 'numeric', month: 'long' })}`,
+  ]
+  return `Rule: ${parts.filter(Boolean).join(', ')}`
 }
 
 export function capitalise(text: string): string {

@@ -20,3 +20,8 @@ export type AiReply =
 export type CheckResult =
   | { ok: true; reply: AiReply; extraMachines: MachineId[] }
   | { ok: false; problem: string }
+
+export type ExpectedReply =
+  | { type: 'rule'; machines: MachineId[]; earliestStart?: string; latestEnd?: string; until: string }
+  | { type: 'question' }
+  | { type: 'refusal' }

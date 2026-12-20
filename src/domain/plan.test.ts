@@ -17,6 +17,13 @@ const allNotBefore7: Rule = {
   machines: ['boiler', 'dryer', 'compressor'],
 }
 
+const dryerDoneBy2: Rule = {
+  machines: ['dryer'],
+  latestEnd: '02:00',
+  until: '2026-12-20',
+  reason: 'Cleaning starts early',
+}
+
 describe('plan', () => {
   it('finds the cheapest plan within the site limit when there are no rules', () => {
     const found = plan(day.prices, machines, [])
@@ -39,5 +46,19 @@ describe('plan', () => {
     expect(found?.starts).toEqual(expectedPlans.allNotBefore7.starts)
     expect(found?.cost).toBeCloseTo(expectedPlans.allNotBefore7.cost, 2)
     expect(found?.peakKw).toBeLessThanOrEqual(siteLimitKw)
+  })
+
+  it('finishes the dryer by 02:00 when it has to be done by then', () => {
+    const found = plan(day.prices, machines, [dryerDoneBy2])
+
+    expect(found?.starts).toEqual(expectedPlans.dryerDoneBy2.starts)
+    expect(found?.cost).toBeCloseTo(expectedPlans.dryerDoneBy2.cost, 2)
+    expect(found?.peakKw).toBeLessThanOrEqual(siteLimitKw)
+  })
+
+  it('finds no plan when the dryer has to be done before it can finish', () => {
+    const found = plan(day.prices, machines, [{ ...dryerDoneBy2, latestEnd: '01:00' }])
+
+    expect(found).toBe(expectedPlans.dryerDoneBy1)
   })
 })

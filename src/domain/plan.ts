@@ -21,7 +21,7 @@ export function plan(prices: number[], machines: Machine[], rules: Rule[]): Plan
       options: options.filter(({ start }) =>
         ownRules.length === 0
           ? start === keptStart
-          : ownRules.every((rule) => isAllowed(start, rule)),
+          : ownRules.every((rule) => isAllowed(start, start + length(machine), rule)),
       ),
     }
   })
@@ -29,8 +29,11 @@ export function plan(prices: number[], machines: Machine[], rules: Rule[]): Plan
   return found && toPlan(found)
 }
 
-function isAllowed(start: number, rule: Rule): boolean {
-  return rule.earliestStart === undefined || start >= toStep(rule.earliestStart)
+function isAllowed(start: number, end: number, { earliestStart, latestEnd }: Rule): boolean {
+  return (
+    (earliestStart === undefined || start >= toStep(earliestStart)) &&
+    (latestEnd === undefined || end <= toStep(latestEnd))
+  )
 }
 
 function everyStart(machine: Machine, prices: number[]): Option[] {

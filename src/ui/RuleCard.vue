@@ -36,8 +36,8 @@ const moves = computed(() =>
 
 <template>
   <article class="card" :class="{ warned: coversExtra }">
-    <p v-if="isHandWritten" class="sentence">A wrong AI answer, written by hand</p>
-    <p class="sentence">“{{ sentence }}”</p>
+    <p v-if="isHandWritten" class="hint">A wrong AI answer, written by hand</p>
+    <p class="hint">“{{ sentence }}”</p>
     <h2>{{ ruleInWords(rule) }}</h2>
     <p>Until {{ longDate(rule.until) }}</p>
 
@@ -76,19 +76,10 @@ const moves = computed(() =>
 
 <style scoped>
 .card {
-  display: grid;
-  gap: var(--space-s);
-  padding: var(--space-m);
-  border: 3px solid var(--vest);
-  border-radius: var(--radius);
+  border-color: var(--vest);
 }
 
-.sentence {
-  color: var(--muted);
-  font-size: var(--text-small);
-}
-
-.warned {
+.card.warned {
   border-color: var(--wrong);
 }
 
@@ -98,12 +89,5 @@ const moves = computed(() =>
 
 .warning {
   font-weight: 600;
-}
-
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-s);
-  margin-top: var(--space-s);
 }
 </style>

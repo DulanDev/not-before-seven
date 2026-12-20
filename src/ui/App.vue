@@ -7,7 +7,10 @@ import { checkReply } from '../domain/check'
 import { machines, siteLimitKw } from '../domain/machines'
 import { plan } from '../domain/plan'
 import type { MachineId, Rule } from '../domain/types'
+import AiChecks from './AiChecks.vue'
+import PageFooter from './PageFooter.vue'
 import PlanTimeline from './PlanTimeline.vue'
+import ReplyCard from './ReplyCard.vue'
 import RuleCard from './RuleCard.vue'
 import RulesInUse from './RulesInUse.vue'
 import SentenceList from './SentenceList.vue'
@@ -29,15 +32,15 @@ const rules = computed(() => rulesInUse.value.map(({ rule }) => rule))
 const currentPlan = computed(() => plan(day.prices, machines, rules.value))
 const previousPlan = computed(() => plan(day.prices, machines, rulesBefore.value))
 
-// Only the replies the page can handle so far.
 const answers = computed(() =>
-  recording.replies
-    .map(({ sentence, reply }) => {
-      const isHandWritten = showsWrong.value && sentence === wrong.sentence
-      const result = checkReply(isHandWritten ? wrong.reply : reply, refused)
-      return { sentence, isHandWritten, result }
-    })
-    .filter(({ result }) => result.ok),
+  recording.replies.map(({ sentence, reply }) => {
+    const isHandWritten = showsWrong.value && sentence === wrong.sentence
+    const result = checkReply(isHandWritten ? wrong.reply : reply, refused)
+    return { sentence, isHandWritten, result }
+  }),
+)
+const picked = computed(() =>
+  answers.value.find(({ sentence }) => sentence === pickedSentence.value),
 )
 
 const sentences = computed(() =>
@@ -47,22 +50,46 @@ const sentences = computed(() =>
   })),
 )
 
-const card = computed(() => {
-  const picked = answers.value.find(({ sentence }) => sentence === pickedSentence.value)
-  if (!picked?.result.ok || picked.result.reply.type !== 'rule') return null
+const ruleCard = computed(() => {
+  if (!picked.value) return null
 
-  const { rule } = picked.result.reply
+  const { sentence, isHandWritten, result } = picked.value
+  if (!result.ok || result.reply.type !== 'rule') return null
+
+  const { rule } = result.reply
   return {
-    sentence: picked.sentence,
+    sentence,
     rule,
-    extraMachines: picked.result.extraMachines,
-    isHandWritten: picked.isHandWritten,
+    extraMachines: result.extraMachines,
+    isHandWritten,
     newPlan: plan(day.prices, machines, [...rules.value, rule]),
   }
 })
 
+const replyCard = computed(() => {
+  if (!picked.value) return null
+
+  const { sentence, result } = picked.value
+  if (!result.ok) {
+    return { sentence, title: "The AI's answer can't be used", text: result.problem }
+  }
+  const { reply } = result
+  switch (reply.type) {
+    case 'rule':
+      return null
+    case 'question':
+      return { sentence, title: 'The AI has a question', text: reply.text }
+    case 'refusal':
+      return { sentence, title: 'The AI refused', text: reply.text }
+    default: {
+      const exhaustive: never = reply
+      return exhaustive
+    }
+  }
+})
+
 const warnedMachines = computed(() =>
-  card.value && card.value.extraMachines.length > 0 ? card.value.rule.machines : [],
+  ruleCard.value && ruleCard.value.extraMachines.length > 0 ? ruleCard.value.rule.machines : [],
 )
 
 async function sayNo() {
@@ -156,25 +183,30 @@ function showTimeline() {
 
     <section v-if="isSayingNo && currentPlan" ref="answer" tabindex="-1" aria-label="Your no">
       <RuleCard
-        v-if="card"
-        :key="`${card.sentence} ${card.isHandWritten}`"
-        :sentence="card.sentence"
-        :rule="card.rule"
+        v-if="ruleCard"
+        :key="`${ruleCard.sentence} ${ruleCard.isHandWritten}`"
+        :sentence="ruleCard.sentence"
+        :rule="ruleCard.rule"
         :refused="refused"
-        :extra-machines="card.extraMachines"
-        :is-hand-written="card.isHandWritten"
+        :extra-machines="ruleCard.extraMachines"
+        :is-hand-written="ruleCard.isHandWritten"
         :current-plan="currentPlan"
-        :new-plan="card.newPlan"
+        :new-plan="ruleCard.newPlan"
         :date="day.date"
-        @use="useRule(card.sentence, card.rule)"
+        @use="useRule(ruleCard.sentence, ruleCard.rule)"
         @cancel="close"
       />
+      <ReplyCard v-else-if="replyCard" v-bind="replyCard" @close="close" />
       <SentenceList v-else :sentences="sentences" @pick="pick" @cancel="close" />
     </section>
 
     <WrongAnswerSwitch v-model="showsWrong" @update:model-value="startOver" />
 
     <RulesInUse v-if="rulesInUse.length > 0" :rules="rulesInUse" @remove="removeRule" />
+
+    <AiChecks :refused="refused" />
+
+    <PageFooter :date="day.date" />
   </main>
 </template>
 

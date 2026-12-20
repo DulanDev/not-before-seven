@@ -79,6 +79,10 @@ The four biggest decisions and their reasons are in [docs/adr](docs/adr/).
 - Other days and live prices
 - Grid fees, taxes and levies. The cost is the energy price only
 - More machines, and limits such as warm-up times
+- The reason the AI wrote into a rule. The card quotes the shift lead's own sentence instead
+- A scale for the price line. It runs from the day's lowest to its highest price and only shows the shape
+- A dashed outline after removing a rule. The bars slide back, and only a new rule leaves one
+- Rules that don't name the refused machine. They're rejected, because they don't answer the no
 
 ## Credits
 

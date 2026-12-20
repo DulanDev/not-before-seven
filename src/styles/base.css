@@ -100,3 +100,24 @@ button:disabled {
   padding-top: var(--space-m);
   border-top: 1px solid var(--line);
 }
+
+.hint {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+/* What the AI made of a sentence. */
+.card {
+  display: grid;
+  gap: var(--space-s);
+  padding: var(--space-m);
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-s);
+}

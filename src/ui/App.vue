@@ -156,13 +156,19 @@ function showTimeline() {
   <main>
     <header>
       <div class="top">
-        <h1>Plan for {{ longDate(day.date) }}</h1>
+        <h1>Not before seven</h1>
         <a class="code" href="https://github.com/DulanDev/not-before-seven">Code on GitHub</a>
       </div>
+      <p class="intro">
+        An energy plan puts three machines where power is cheap. The shift lead can say no in plain
+        words. AI turns the no into a rule, code works out what it costs, and a person decides.
+      </p>
+      <h2>Plan for {{ longDate(day.date) }}</h2>
       <template v-if="currentPlan">
         <p class="cost">{{ euros(currentPlan.cost) }}</p>
         <p>
-          The dryer starts at {{ currentPlan.starts.dryer }}. The shift lead can say no.
+          Energy cost for the day. The dryer starts at {{ currentPlan.starts.dryer }}. Click "Not
+          this one" to say no.
         </p>
       </template>
       <p v-else>No plan fits these rules. Remove one below.</p>
@@ -222,6 +228,10 @@ function showTimeline() {
   flex-shrink: 0;
   color: var(--muted);
   font-size: var(--text-small);
+}
+
+.intro {
+  margin: var(--space-s) 0 var(--space-m);
 }
 
 .cost {

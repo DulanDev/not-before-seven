@@ -18,7 +18,7 @@ defineProps<Props>()
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
       </li>
       <li>The plant, which runs seven days a week, and the people are invented.</li>
-      <li>The AI replies are recorded, and one is wrong on purpose.</li>
+      <li>The five AI replies are recorded. The wrong answer was written by hand.</li>
       <li>Cost means the energy price only, without grid fees, taxes or levies.</li>
       <li>This version covers one day. A rule's price is for that day only.</li>
       <li>

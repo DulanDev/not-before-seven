@@ -1,6 +1,7 @@
 import { machines } from './machines'
 import type { AiReply, CheckResult, ExpectedReply, MachineId, Rule } from './types'
 
+const fullDate = /^\d{4}-\d{2}-\d{2}$/
 const onTheHalfHour = /^([01]\d|2[0-3]):(00|30)$/
 
 export function checkReply(reply: unknown, refused: MachineId): CheckResult {
@@ -96,6 +97,8 @@ function isOptionalText(value: unknown): value is string | undefined {
 }
 
 function isDate(value: string): boolean {
+  if (!fullDate.test(value)) return false
+
   const date = new Date(`${value}T00:00:00Z`)
   // 30 February would roll over to March, so compare the date with what was written.
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value)

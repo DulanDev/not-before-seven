@@ -29,6 +29,8 @@ describe('checkReply', () => {
     ['a time between the half hours', { type: 'rule', rule: { ...dryerRule, earliestStart: '07:15' } }],
     ['a time that does not exist', { type: 'rule', rule: { ...dryerRule, earliestStart: '25:00' } }],
     ['an end date in words', { type: 'rule', rule: { ...dryerRule, until: 'Monday' } }],
+    ['an end date without a day', { type: 'rule', rule: { ...dryerRule, until: '2026-12' } }],
+    ['only a year as end date', { type: 'rule', rule: { ...dryerRule, until: '2026' } }],
     ['an end date that does not exist', { type: 'rule', rule: { ...dryerRule, until: '2026-02-30' } }],
     ['a question without a text', { type: 'question' }],
     ['a latest end between the half hours', { type: 'rule', rule: { ...dryerRule, latestEnd: '14:10' } }],

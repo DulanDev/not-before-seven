@@ -10,7 +10,7 @@ Someone picks "Not before 7, Tom is alone until then" and sees "+€17 on this d
 
 One page, no routing, readable on a phone. From top to bottom:
 
-1. **Header:** "Plan for Sunday 20 December", the energy cost in large type, and one line: "The dryer starts at 00:30. The shift lead can say no." The time comes from the plan. At the top right, a small text link in `--muted`, "Code on GitHub", goes to https://github.com/DulanDev/not-before-seven.
+1. **Header:** the name "Not before seven" and three sentences: "An energy plan puts three machines where power is cheap. The shift lead can say no in plain words. AI turns the no into a rule, code works out what it costs, and a person decides." Then "Plan for Sunday 20 December", the energy cost in large type, and one line: "Energy cost for the day. The dryer starts at 00:30. Click "Not this one" to say no." The time comes from the plan. At the top right, a small text link in `--muted`, "Code on GitHub", goes to https://github.com/DulanDev/not-before-seven.
 2. **Timeline:** 00:00 to 24:00, one bar per machine, with the electricity price as a light line behind. Plain SVG. Each row says what the machine is, such as "Dryer, 600 kW, 2 h". A line below says "Together never more than 1,500 kW. The thin line is the electricity price."
 3. **The no:** a "Not this one" button on the dryer's bar. It opens the five sentences below as buttons. There is no free text field, because the AI replies are recorded. A sentence whose rule is in use is greyed out.
 4. **The card:** what the AI made of the sentence.
@@ -200,7 +200,7 @@ Slice 2 uses a hand-written version of sentence 1's rule in the test, so the tes
 ## What the page must say
 
 - Prices are real day-ahead prices for 20 December 2026. Source: Bundesnetzagentur | SMARD.de, CC BY 4.0.
-- The plant, which runs seven days a week, and the people are invented. The AI replies are recorded, and one is wrong on purpose.
+- The plant, which runs seven days a week, and the people are invented. The five AI replies are recorded. The wrong answer was written by hand.
 - Cost means the energy price only, without grid fees, taxes or levies.
 - This version covers one day. A rule's price is for that day only.
 - A price shows what a rule costs. It doesn't show whether the reason behind it is true.

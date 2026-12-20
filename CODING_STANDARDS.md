@@ -28,7 +28,8 @@ docs/            the spec, the decisions (adr/) and the README's screenshot
   so a new kind of reply fails to compile until every place handles it.
 - JSON from `data/replies.json` and `data/wrong-reply.json` is `unknown` until `checkReply` has
   accepted it. Narrow the type instead of using `as` or `!`.
-- A time is a string such as "07:00" outside the planner and a number only inside it.
+- A time is a string such as "07:00". It becomes a number only inside the planner and where the
+  timeline draws a bar.
 
 ## Vue components
 
